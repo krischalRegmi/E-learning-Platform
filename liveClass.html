@@ -1,218 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>e-Pathshala - Live Classes</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 20px;
-      background-color: #fff;
-      position: relative;
-      height: 100px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-    }
-
-    .logo img {
-      height: 60px;
-      margin-right: 10px;
-    }
-
-    header h1 {
-      font-size: 1.8em;
-      color: #333;
-    }
-
-    .bars {
-      display: none;
-      cursor: pointer;
-    }
-
-    nav {
-      display: flex;
-      gap: 30px;
-      background-color: rgb(89, 114, 121);
-      padding: 10px 20px;
-      border-radius: 20px;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 1.3em;
-    }
-
-    .main {
-      padding: 30px 20px;
-      background-color: antiquewhite;
-      min-height: 70vh;
-    }
-
-    .main h1 {
-      font-size: 3em;
-      text-align: center;
-      background-color: rgb(172, 196, 216);
-      border-radius: 15px;
-      padding: 10px;
-      margin-bottom: 30px;
-    }
-
-    table {
-      width: 90%;
-      margin: auto;
-      border-collapse: collapse;
-      font-size: 1.5em;
-      background-color: white;
-      box-shadow: 0 0 10px rgba(0,0,0,0.2);
-    }
-
-    table, th, td {
-      border: 2px solid #555;
-    }
-
-    th, td {
-      padding: 15px;
-      text-align: center;
-    }
-
-    tr:nth-child(even) {
-      background-color: #f9f9f9;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
-      background-color: black;
-      color: white;
-      padding: 20px;
-      flex-wrap: wrap;
-    }
-
-    .summary p {
-      margin: 5px 0;
-    }
-
-    .links {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .links a {
-      color: white;
-      text-decoration: none;
-      margin: 5px 0;
-    }
-
-    /* Responsive styles */
-    @media (max-width: 768px) {
-      nav {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        margin-top: 10px;
-      }
-
-      nav.show {
-        display: flex;
-      }
-
-      .bars {
-        display: block;
-        width: 30px;
-      }
-
-      header {
-        flex-wrap: wrap;
-        height: auto;
-      }
-
-      .logo {
-        margin-bottom: 10px;
-      }
-
-      table {
-        font-size: 1.1em;
-      }
-    }
-  </style>
 </head>
-<body>
-  <header>
-    <div class="logo">
-      <img src="https://cdn-icons-png.flaticon.com/512/1511/1511439.png" alt="logo">
-      <h1>e-Pathshala</h1>
+
+<body class="m-0 font-sans">
+  <header class=" bg-white flex justify-between items-center h-20 p-3 sticky top-0">
+    <div class="flex items-center gap-[10px]">
+      <img class="text-2xl" src="\images\logo.png" alt="logo" width="50">
+      <h1 class="font-bold text-2xl">e-Pathshala</h1>
     </div>
-    <img class="bars" id="bars" src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="menu icon">
-    <nav id="navMenu">
-      <a href="index.html">Home</a>
-      <a href="ourCourses.html">Our Courses</a>
-      <a href="liveClass.html">Live Class</a>
-      <a href="mockTest.html">Mock Test</a>
-      <a href="aboutUs.html">About Us</a>
+    <img class="m-5 z-1 lg:hidden" id="bars" src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="menu icon"
+      width="30" />
+    <nav id="navMenu" class="bg-[#1C1C1Cd9] flex flex-col items-center gap-6 h-fit w-50% p-10 absolute top-20 right-0 rounded-2xl rounded-tr-none lg:bg-[#1c1c1c] lg:flex-row lg:justify-around lg:gap-[50px] lg:p-3 lg:static lg:rounded-3xl lg:px-5 lg:flex">
+      <a class="text-2xl text-white" href="index.html">Home</a>
+      <a class="text-2xl text-white" href="liveClass.html">Live Class</a>
+      <a class="text-2xl text-white" href="ourCourses.html">Our Courses</a>
+      <a class="text-2xl text-white" href="mockTest.html">Mock Test</a>
+      <a class="text-2xl text-white" href="aboutUs.html">About Us</a>
     </nav>
   </header>
 
-  <section class="main">
-    <h1>LIVE CLASSES WHICH ARE CURRENTLY GOING ON</h1>
-    <table>
-      <tr>
-        <th>Subjects</th>
-        <th>Teacher</th>
-        <th>Time</th>
+  <section class="p-10 min-h-screen flex flex-col items-center justify-center">
+
+    <h1 class="text-4xl text-center p-8 bg-[#ACC0D888] rounded-3xl font-bold">Live Classes Currently Running</h1>
+    <table class="w-[90%] m-auto text-2xl shadow-2xl rounded-3xl">
+      <tr class="even:bg-[#f9f9f9]">
+        <th class="p-2 text-center">Subjects</th>
+        <th class="p-2 text-center">Teacher</th>
+        <th class="p-2 text-center">Time</th>
       </tr>
-      <tr>
-        <td>Maths</td>
-        <td>Resham Basyal</td>
-        <td>5:00 AM</td>
+      <tr class="even:bg-[#f9f9f9]">
+        <td class="p-2 text-center">Maths</td>
+        <td class="p-2 text-center">Resham Basyal</td>
+        <td class="p-2 text-center">5:00 AM</td>
       </tr>
-      <tr>
-        <td>Physics</td>
-        <td>Alakh Pandey</td>
-        <td>10:00 AM</td>
+      <tr class="even:bg-[#f9f9f9]">
+        <td class="p-2 text-center">Physics</td>
+        <td class="p-2 text-center">Alakh Pandey</td>
+        <td class="p-2 text-center">6:00 AM</td>
       </tr>
-      <tr>
-        <td>Chemistry</td>
-        <td>Deepak Basyal</td>
-        <td>1:00 PM</td>
+      <tr class="even:bg-[#f9f9f9]">
+        <td class="p-2 text-center">Chemistry</td>
+        <td class="p-2 text-center">Deepak Basyal</td>
+        <td class="p-2 text-center">7:00 PM</td>
+      </tr>
+      <tr class="even:bg-[#f9f9f9]">
+        <td class="p-2 text-center">English</td>
+        <td class="p-2 text-center">Hari Thapa</td>
+        <td class="p-2 text-center">8:00 AM</td>
+      </tr>
+      <tr class="even:bg-[#f9f9f9]">
+        <td class="p-2 text-center">Nepali</td>
+        <td class="p-2 text-center">Arjun Karki</td>
+        <td class="p-2 text-center">9:00 AM</td>
+      </tr>
+      <tr class="even:bg-[#f9f9f9]">
+        <td class="p-2 text-center">Computer</td>
+        <td class="p-2 text-center">Madhav Poudel</td>
+        <td class="p-2 text-center">10:00 AM</td>
+      </tr>
+      <tr class="even:bg-[#f9f9f9]">
+        <td class="p-2 text-center">Biology</td>
+        <td class="p-2 text-center">Narendra Yadav</td>
+        <td class="p-2 text-center">10:00 AM</td>
       </tr>
     </table>
+
+
   </section>
 
-  <footer>
-    <div class="summary">
-      <p>The best e-learning platform in Nepal ensuring quality education. Register now!</p>
+  <footer class="flex flex-wrap bg-black text-white justify-between p-5">
+    <div class="flex flex-col gap-3 m-1">
+      <p>
+        The best e-learning platform in Nepal ensuring quality education.
+        Register now!
+      </p>
       <p>&copy; 2025, e-Pathshala, All Rights Reserved</p>
     </div>
-    <div class="links">
-      <a href="index.html">Home</a>
-      <a href="ourCourses.html">Our Courses</a>
-      <a href="liveClass.html">Live Class</a>
-      <a href="mockTest.html">Mock Test</a>
-      <a href="aboutUs.html">About Us</a>
+    <div class="flex flex-col gap-2 justify-start m-1">
+      <a class="text-white" href="index.html">Home</a>
+      <a class="text-white" href="ourCourses.html">Our Courses</a>
+      <a class="text-white" href="liveClass.html">Live Class</a>
+      <a class="text-white" href="mockTest.html">Mock Test</a>
+      <a class="text-white" href="aboutUs.html">About Us</a>
     </div>
   </footer>
 
-  <script>
-    const bars = document.getElementById("bars");
-    const nav = document.getElementById("navMenu");
-    bars.addEventListener("click", () => {
-      nav.classList.toggle("show");
-    });
-  </script>
+ <script src="script.js"></script>
 </body>
+
 </html>
